@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f0f4ff, #d9e8ff);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(90deg, #6c63ff, #8e7eff);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .tab {
+            display: flex;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            margin: 20px auto 0;
+            width: fit-content;
+        }
+
+        .tab button {
+            background: none;
+            border: none;
+            outline: none;
+            padding: 14px 25px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 1rem;
+            border-radius: 10px;
+            margin: 5px;
+        }
+
+        .tab button:hover {
+            background: #6c63ff;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .tab button.active {
+            background: #6c63ff;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .tabcontent {
+            display: none;
+            padding: 2rem;
+            text-align: center;
+            margin: 20px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            flex-grow: 1;
+        }
+
+        .calculator input[type="number"] {
+            padding: 10px;
+            width: 90px;
+            margin: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            transition: 0.3s;
+        }
+
+        .calculator input[type="number"]:focus {
+            border-color: #6c63ff;
+            box-shadow: 0 0 5px rgba(108, 99, 255, 0.5);
+        }
+
+        .calculator button {
+            padding: 12px 25px;
+            background: linear-gradient(90deg, #6c63ff, #8e7eff);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .calculator button:hover {
+            background: linear-gradient(90deg, #5752d1, #6c63ff);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .bmi-label {
+            padding: 5px 10px;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .underweight {
+            background-color: #4db6ff;
+        }
+
+        .normal {
+            background-color: #4caf50;
+        }
+
+        .overweight {
+            background-color: #ff9800;
+        }
+
+        .obese {
+            background-color: #f44336;
+        }
+
+        .suggestion {
+            margin-top: 10px;
+            font-size: 1rem;
+            color: #555;
+        }
+
+        .developers {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .dev-box {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            width: 220px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .dev-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9rem;
+            color: #f8f8f8;
+            background: #555; /* slightly darker footer */
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 500px) {
+            .developers {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>BMI Calculator</header>
+
+<div class="tab">
+    <button class="tablinks active" onclick="openTab(event, 'Home')">Home</button>
+    <button class="tablinks" onclick="openTab(event, 'Calculator')">Calculator</button>
+    <button class="tablinks" onclick="openTab(event, 'MoreInfo')">More Info</button>
+</div>
+
+<!-- Home Tab -->
+<div id="Home" class="tabcontent" style="display:block;">
+    <h2>Hello, Welcome!</h2>
+    <p>This is a BMI calculator. Navigate to the Calculator tab to check your BMI and get suggestions for a healthier lifestyle!</p>
+</div>
+
+<!-- Calculator Tab -->
+<div id="Calculator" class="tabcontent">
+    <h2>BMI Calculator</h2>
+    <div class="calculator">
+        <label for="weight">Weight (kg): </label>
+        <input type="number" id="weight" placeholder="e.g. 70"><br>
+        <label for="height">Height (cm): </label>
+        <input type="number" id="height" placeholder="e.g. 170"><br>
+        <button onclick="calculateBMI()">Calculate BMI</button>
+
+        <div class="result" id="result"></div>
+        <div class="suggestion" id="suggestion"></div>
+    </div>
+</div>
+
+<!-- More Info Tab -->
+<div id="MoreInfo" class="tabcontent">
+    <h2>Developers</h2>
+    <div class="developers">
+        <div class="dev-box">
+            <h3>Tanmoy Das</h3>
+            <p>Class: 11B</p>
+            <p>Roll No: 34</p>
+        </div>
+        <div class="dev-box">
+            <h3>Aniket Das</h3>
+            <p>Class: 11B</p>
+            <p>Roll No: 1</p>
+        </div>
+    </div>
+</div>
+
+<footer>© 2025 PM SHRI KVS Silchar</footer>
+
+<script>
+function openTab(evt, tabName) {
+    var i, tabcontent, tablinks;
+    tabcontent = document.getElementsByClassName("tabcontent");
+    for (i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].style.display = "none";
+    }
+    tablinks = document.getElementsByClassName("tablinks");
+    for (i = 0; i < tablinks.length; i++) {
+        tablinks[i].className = tablinks[i].className.replace(" active", "");
+    }
+    document.getElementById(tabName).style.display = "block";
+    evt.currentTarget.className += " active";
+}
+
+function calculateBMI() {
+    const weight = parseFloat(document.getElementById("weight").value);
+    const height = parseFloat(document.getElementById("height").value) / 100;
+
+    if (!weight || !height) {
+        alert("Please enter valid weight and height!");
+        return;
+    }
+
+    const bmi = weight / (height * height);
+    let category = "";
+    let suggestion = "";
+    let labelClass = "";
+
+    if (bmi < 18.5) {
+        category = "Underweight";
+        suggestion = "You should consider a balanced diet to gain healthy weight.";
+        labelClass = "underweight";
+    } else if (bmi < 24.9) {
+        category = "Normal weight";
+        suggestion = "Great! Maintain your healthy lifestyle.";
+        labelClass = "normal";
+    } else if (bmi < 29.9) {
+        category = "Overweight";
+        suggestion = "Consider regular exercise and a balanced diet.";
+        labelClass = "overweight";
+    } else {
+        category = "Obese";
+        suggestion = "Consult a healthcare professional and adopt a healthier lifestyle.";
+        labelClass = "obese";
+    }
+
+    document.getElementById("result").innerHTML = `Your BMI is ${bmi.toFixed(1)} <span class="bmi-label ${labelClass}">(${category})</span>`;
+    document.getElementById("suggestion").innerText = suggestion;
+}
+</script>
+
+</body>
+</html>
